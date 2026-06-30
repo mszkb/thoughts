@@ -1,0 +1,46 @@
+baseURL = "https://thoughts.digitalfactory.at/"
+languageCode = "de-de"
+title = "Thoughts"
+theme = "PaperMod"
+
+# Schnellere Builds / saubere URLs
+enableRobotsTXT = true
+buildDrafts = false
+buildFuture = false
+buildExpired = false
+
+pygmentsUseClasses = true
+
+[minify]
+  disableXML = true
+  minifyOutput = true
+
+[params]
+  env = "production"
+  description = "Mein Blog"
+  defaultTheme = "auto"          # auto | dark | light
+  ShowReadingTime = true
+  ShowShareButtons = false
+  ShowCodeCopyButtons = true
+  ShowBreadCrumbs = true
+  ShowPostNavLinks = true
+  ShowToc = true
+
+  [params.homeInfoParams]
+    Title = "Hallo \U0001F44B"
+    Content = "Willkommen auf meinem Blog."
+
+[menu]
+  [[menu.main]]
+    identifier = "posts"
+    name = "Posts"
+    url = "/posts/"
+    weight = 10
+  [[menu.main]]
+    identifier = "tags"
+    name = "Tags"
+    url = "/tags/"
+    weight = 20
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]

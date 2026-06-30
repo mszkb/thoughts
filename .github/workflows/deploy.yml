@@ -1,0 +1,45 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Verhindert parallele Deploys; neuer Push bricht laufenden ab
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+env:
+  HUGO_VERSION: 0.148.1
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive   # Theme als Submodule
+          fetch-depth: 0          # für .GitInfo / lastmod
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: ${{ env.HUGO_VERSION }}
+          extended: true
+
+      - name: Build
+        run: hugo --minify --gc --baseURL "${{ vars.BASE_URL }}"
+
+      - name: Deploy via SCP
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.NETCUP_HOST }}
+          username: ${{ secrets.NETCUP_USER }}
+          password: ${{ secrets.NETCUP_PASSWORD }}
+          port: ${{ secrets.NETCUP_PORT }}
+          source: "public/*"
+          target: ${{ secrets.NETCUP_TARGET }}
+          strip_components: 1     # entfernt führendes "public/"
+          overwrite: true
