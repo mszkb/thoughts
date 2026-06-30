@@ -54,11 +54,7 @@ git push -u origin main
 | `NETCUP_PORT`     | `22`                                              |
 | `NETCUP_TARGET`   | `/httpdocs` (Zielverzeichnis auf dem Webhosting)  |
 
-**Variables:**
-
-| Name       | Wert                          |
-|------------|-------------------------------|
-| `BASE_URL` | `https://thoughts.digitalfactory.at/` |
+> Die `baseURL` kommt aus `hugo.toml` — es ist keine GitHub-Variable nötig.
 
 > **SSH-Key statt Passwort (empfohlen):** Statt `password:` im Workflow
 > `key: ${{ secrets.NETCUP_SSH_KEY }}` verwenden und den privaten Key als

@@ -30,7 +30,7 @@ jobs:
           extended: true
 
       - name: Build
-        run: hugo --minify --gc --baseURL "${{ vars.BASE_URL }}"
+        run: hugo --minify --gc   # baseURL kommt aus hugo.toml
 
       - name: Deploy via SCP
         uses: appleboy/scp-action@v0.1.7
